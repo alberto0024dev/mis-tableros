@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Icono de la app: un tablero (fondo índigo) con una nota, dos tarjetas y una flecha. -->
+  <rect width="512" height="512" rx="112" fill="#4f5bd5"/>
+  <rect x="84" y="96" width="190" height="140" rx="22" fill="#fff6c2"/>
+  <rect x="104" y="124" width="120" height="14" rx="7" fill="#b5a24a"/>
+  <rect x="104" y="154" width="90" height="14" rx="7" fill="#b5a24a"/>
+  <rect x="318" y="150" width="120" height="176" rx="22" fill="#ffffff"/>
+  <rect x="338" y="180" width="80" height="14" rx="7" fill="#aab1ee"/>
+  <rect x="338" y="210" width="60" height="14" rx="7" fill="#aab1ee"/>
+  <rect x="100" y="296" width="170" height="120" rx="22" fill="#ffffff"/>
+  <rect x="120" y="324" width="110" height="14" rx="7" fill="#aab1ee"/>
+  <path d="M274 168 C 300 168, 300 168, 312 190" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+  <path d="M240 236 C 244 280, 262 300, 296 330" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 0"/>
+  <path d="M286 306 L 302 334 L 270 330 Z" fill="#ffffff"/>
+</svg>

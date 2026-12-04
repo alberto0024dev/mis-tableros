@@ -1,0 +1,127 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Cabecera en tres zonas con Flexbox: izquierda y derecha crecen por igual
+   (flex: 1 1 0), así el centro queda siempre en el medio de la ventana. Solo el
+   nombre se encoge, con puntos suspensivos; nada salta de línea. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.left,
+.right {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.right {
+  justify-content: flex-end;
+}
+
+.center {
+  flex: none;
+}
+
+.name {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.05rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Peso del tablero: pastilla en el centro (etiqueta naranja, cifra con el color normal). */
+.size {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-orange);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* El menú de acciones solo existe en ventanas pequeñas. */
+.menu {
+  display: none;
+}
+
+/* Pequeño: las acciones secundarias van al menú desplegable. */
+@media (max-width: 640px) {
+  .secondary,
+  .center {
+    display: none;
+  }
+  .menu {
+    display: block;
+  }
+}
+
+/* Bajo la cabecera: barra vertical a la izquierda + tablero. */
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+/* Todo el espacio restante; min-width/height:0 deja que el flex lo encoja. */
+.canvas {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.message {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--color-muted);
+}
+
+.message p {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.5s;
+  }
+}
+
+.sizeValue {
+  color: var(--color-text);
+  font-weight: 600;
+}

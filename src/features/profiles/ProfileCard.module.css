@@ -1,0 +1,134 @@
+/* Dieciséis colores (tone0…tone15), todos con buen contraste con texto blanco.
+   El tema oscuro usa una variante más apagada de cada uno. */
+.tone0 { --tone: #4f5bd5; }
+.tone1 { --tone: #1e855f; }
+.tone2 { --tone: #b0621c; }
+.tone3 { --tone: #c2456b; }
+.tone4 { --tone: #0e7c86; }
+.tone5 { --tone: #7c4dbd; }
+.tone6 { --tone: #b23a30; }
+.tone7 { --tone: #4b647d; }
+.tone8 { --tone: #2c77c8; }
+.tone9 { --tone: #607f1f; }
+.tone10 { --tone: #a23b8f; }
+.tone11 { --tone: #cf481f; }
+.tone12 { --tone: #3d7a3a; }
+.tone13 { --tone: #8a5a44; }
+.tone14 { --tone: #8c6d0a; }
+.tone15 { --tone: #6a5f9e; }
+
+:root[data-theme='dark'] .tone0 { --tone: #3b4399; }
+:root[data-theme='dark'] .tone1 { --tone: #17664a; }
+:root[data-theme='dark'] .tone2 { --tone: #8a4b17; }
+:root[data-theme='dark'] .tone3 { --tone: #8f3350; }
+:root[data-theme='dark'] .tone4 { --tone: #0b5d65; }
+:root[data-theme='dark'] .tone5 { --tone: #5b3a8e; }
+:root[data-theme='dark'] .tone6 { --tone: #86302a; }
+:root[data-theme='dark'] .tone7 { --tone: #384a5c; }
+:root[data-theme='dark'] .tone8 { --tone: #235c9a; }
+:root[data-theme='dark'] .tone9 { --tone: #4f6a1b; }
+:root[data-theme='dark'] .tone10 { --tone: #7a2d6b; }
+:root[data-theme='dark'] .tone11 { --tone: #9c3617; }
+:root[data-theme='dark'] .tone12 { --tone: #2d5c2b; }
+:root[data-theme='dark'] .tone13 { --tone: #664233; }
+:root[data-theme='dark'] .tone14 { --tone: #69510a; }
+:root[data-theme='dark'] .tone15 { --tone: #4d4573; }
+
+.card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.card:hover,
+.card:focus-within {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Toda la tarjeta es el botón de abrir. Altura fija: el tamaño del título
+   no depende del texto (FitText lo necesita). */
+.open {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: var(--space-4);
+  padding-right: 52px; /* hueco del menú ⋯ */
+  overflow: hidden;
+  border: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    var(--tone),
+    color-mix(in srgb, var(--tone) 70%, #000)
+  );
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.open:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* La imagen se ve ENTERA (contain); las bandas que quedan se rellenan con una
+   copia ampliada y desenfocada de ella misma. */
+.cover,
+.coverBlur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cover {
+  z-index: -2;
+  object-fit: contain;
+}
+.coverBlur {
+  z-index: -3;
+  object-fit: cover;
+  transform: scale(1.25); /* evita el borde claro que deja el desenfoque */
+  filter: blur(22px);
+}
+
+/* Con imagen NO se oscurece nada: la imagen se ve a todo su color. El nombre se
+   lee gracias a una sombra de texto en capas (un contorno fino + un halo suave),
+   que no tapa la imagen como lo haría un degradado. */
+.withCover .title,
+.withCover .meta {
+  text-shadow:
+    0 0 2px rgb(0 0 0 / 0.55),
+    0 1px 4px rgb(0 0 0 / 0.5),
+    0 2px 14px rgb(0 0 0 / 0.45);
+}
+
+/* La línea pequeña necesita más refuerzo: poco trazo sobre fondos claros. */
+.withCover .meta {
+  text-shadow:
+    0 0 3px rgb(0 0 0 / 0.9),
+    0 0 3px rgb(0 0 0 / 0.9),
+    0 1px 6px rgb(0 0 0 / 0.6);
+}
+
+.title {
+  flex: 1;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+.meta {
+  margin-top: var(--space-2);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+.card .menu {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 2;
+}

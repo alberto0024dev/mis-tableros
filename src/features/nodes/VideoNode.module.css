@@ -1,0 +1,141 @@
+/* Raíz sin overflow: los anclajes salen por los bordes sin recortarse. */
+.video {
+  width: 100%;
+  height: 100%;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Capa que recorta el contenido (barra + vídeo). */
+.clip {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #000; /* si la proporción no es exacta, no se nota */
+  border-radius: inherit;
+}
+
+.selected {
+  border-color: var(--color-accent);
+}
+
+.bar {
+  flex: none;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 8px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  cursor: grab;
+}
+
+.icon {
+  flex: none;
+  color: #d93025;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.action {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+.action:hover {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+.action:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* recorta las barras negras de la miniatura 4:3 */
+  user-select: none;
+}
+
+/* Sin conexión: recuadro gris con el enlace, en vez de una imagen rota */
+.noThumb {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end; /* el botón de reproducir queda en el centro, sin tapar el texto */
+  gap: 4px;
+  padding: 12px;
+  background: #5f6368;
+  color: #fff;
+  font-size: 0.85em;
+  text-align: center;
+}
+
+.noThumbUrl {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 68px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.play:hover rect {
+  fill: #d93025;
+  fill-opacity: 1;
+}
+.play:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 12px;
+}

@@ -1,0 +1,133 @@
+/* Mismo radio, sombra y contorno de selección que el resto de elementos. */
+.todo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 10px 12px; /* margen siempre arrastrable */
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.selected {
+  border-color: var(--color-accent);
+}
+
+.header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-weight: 700;
+}
+.title::placeholder,
+.add::placeholder {
+  color: var(--color-muted);
+}
+
+.counter {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-hover);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px 0;
+}
+
+.check {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+}
+
+/* Hecha: solo se tacha y se atenúa; sigue en su sitio y se puede volver a marcar. */
+.done .text {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.remove {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+}
+.item:hover .remove,
+.item:focus-within .remove {
+  opacity: 1;
+}
+.remove:hover {
+  background: var(--color-hover);
+  color: var(--color-danger);
+}
+
+.add {
+  flex: none;
+  padding: 6px 8px;
+  border: 1px dashed var(--color-border);
+  border-radius: 6px;
+  background: transparent;
+}
+.add:focus {
+  border-style: solid;
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.title:hover,
+.text:hover {
+  background: var(--color-hover);
+}
+.title:focus-visible,
+.text:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 0;
+}

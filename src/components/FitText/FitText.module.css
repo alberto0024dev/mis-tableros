@@ -1,0 +1,14 @@
+.box {
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.label {
+  display: block;
+  width: 100%;
+  line-height: 1.1;
+  overflow-wrap: normal; /* lo ajusta FitText */
+  text-wrap: balance;
+}

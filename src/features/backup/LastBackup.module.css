@@ -1,0 +1,19 @@
+.text,
+.missing {
+  font-size: 0.85em;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
+/* Aún sin exportar nunca: un poco más visible, como recordatorio. */
+.missing {
+  color: var(--color-warning);
+}
+
+/* En ventanas estrechas se prioriza el nombre del perfil */
+@media (max-width: 900px) {
+  .text,
+  .missing {
+    display: none;
+  }
+}
