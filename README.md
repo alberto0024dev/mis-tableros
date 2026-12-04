@@ -15,6 +15,9 @@ Aplicación web de tableros visuales, al estilo Milanote: un lienzo infinito don
 - **Rendimiento con muchas imágenes**: solo se pintan los elementos visibles y, con zoom muy bajo, las imágenes se sustituyen por un rectángulo gris.
 - Peso del tablero en la cabecera, tema claro/oscuro, minimapa navegable, foco visible con teclado y diseño adaptable.
 
+## Demo
+[Video de demo](https://youtu.be/IwN4XT-C36E)
+
 ## Tecnologías
 
 | Área | Herramientas |
