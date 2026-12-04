@@ -35,14 +35,6 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-Otros comandos:
-
-```bash
-npm run build      # comprueba tipos y genera dist/
-npm run lint       # ESLint
-npm run preview    # sirve dist/ para probarlo
-```
-
 ## Estructura del código
 
 ```text
@@ -70,7 +62,7 @@ Ideas de diseño que conviene conocer:
 
 ## Uso personal
 
-Como los datos viven en el navegador, para uso diario es recomendable empaquetar la app como programa de escritorio con **Electron**: tiene su propia ventana y sus tableros quedan separados de los del navegador. Es lo que hago yo para uso personal. Esa parte no está en este repositorio, que contiene solo la aplicación web.
+Como los datos viven en el navegador, para uso diario es recomendable empaquetar la app como programa de escritorio con **Electron**. Es lo que hago yo para uso personal. Esa parte no está en este repositorio, que contiene solo la aplicación web.
 
 Uses el navegador o una versión de escritorio, haz copias con **Exportar** de vez en cuando: borrar los datos del navegador o de la aplicación puede eliminar los tableros.
 
