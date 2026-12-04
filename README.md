@@ -1,6 +1,6 @@
 # Mis tableros
 
-Aplicación web de tableros visuales, al estilo Milanote: un lienzo infinito donde colocas **notas, enlaces, imágenes, vídeos de YouTube y listas de tareas**, y los unes con **flechas**. Funciona sin servidor ni cuentas: todo se guarda en tu propio navegador (IndexedDB) y también existe como programa de escritorio para Windows (Electron).
+Aplicación web de tableros visuales, al estilo Milanote: un lienzo infinito donde colocas **notas, enlaces, imágenes, vídeos de YouTube y listas de tareas**, y los unes con **flechas**. Funciona sin servidor ni cuentas: todo se guarda en tu propio navegador (IndexedDB).
 
 ## Características
 
@@ -25,7 +25,6 @@ Aplicación web de tableros visuales, al estilo Milanote: un lienzo infinito don
 | Copias de seguridad | JSZip y Zod 4 (validación) |
 | Imágenes | `browser-image-compression` |
 | Herramientas | Vite 8, ESLint |
-| Escritorio | Electron y electron-builder |
 
 ## Puesta en marcha
 
@@ -57,7 +56,6 @@ src/
   components/         piezas genéricas (Button, Modal, ContextMenu, Toast, FitText...)
   utils/              funciones puras (imágenes, URLs, YouTube, tema, formatos)
   styles/             variables y estilos globales
-electron/             ventana de escritorio (main.cjs)
 ```
 
 Ideas de diseño que conviene conocer:
@@ -68,32 +66,13 @@ Ideas de diseño que conviene conocer:
 
 ## Copias de seguridad
 
-**Exportar** genera un ZIP con `manifest.json`, `board.json` (por tablero), `images/` y, si existe, `cover.<ext>`. **Importar** comprueba formato, límites (ZIP de hasta 500 MB), referencias entre datos e imágenes decodificables. Un tablero exportado se puede importar en otro navegador o en la versión de escritorio.
+**Exportar** genera un ZIP con `manifest.json`, `board.json` (por tablero), `images/` y, si existe, `cover.<ext>`. **Importar** comprueba formato, límites (ZIP de hasta 500 MB), referencias entre datos e imágenes decodificables. Un tablero exportado se puede importar en otro navegador u otro equipo.
 
-## Versión de escritorio (Electron)
+## Uso personal
 
-La misma app en una ventana propia, sin servidor.
+Como los datos viven en el navegador, para uso diario es recomendable empaquetar la app como programa de escritorio con **Electron**: tiene su propia ventana y sus tableros quedan separados de los del navegador. Es lo que hago yo para uso personal. Esa parte no está en este repositorio, que contiene solo la aplicación web.
 
-```bash
-npm run electron        # compila y abre la app en una ventana (para probar)
-npm run electron:pack   # genera los instaladores en release/
-npm run electron:dir    # solo la carpeta sin instalar (release/win-unpacked)
-npm run icon            # regenera build/icon.png a partir de build/icon.svg
-```
-
-`electron:pack` crea en `release/`:
-
-- `Mis-tableros-instalador-<versión>.exe`: instalador de Windows (elige carpeta, acceso directo).
-- `Mis-tableros-portable-<versión>.exe`: un solo archivo, sin instalar.
-
-A tener en cuenta:
-
-- **Los datos no viajan con el programa.** Cada instalación guarda sus tableros en `%APPDATA%\Mis tableros`, separado de Chrome. Para pasar tableros, usa Exportar e Importar.
-- **Desinstalar no borra los tableros**; borra esa carpeta si lo quieres.
-- **Windows puede avisar (SmartScreen)** porque los ejecutables no están firmados: *Más información > Ejecutar de todas formas*.
-- La app se sirve con el protocolo `app://tablero/`; no lo cambies (ver `electron/main.cjs`), porque los datos quedan ligados a ese origen.
-- Si `npm install` no descarga el binario de Electron (`node_modules/electron/dist` vacío), ejecuta `node node_modules/electron/install.js`.
-- Para pruebas: `TABLERO_USER_DATA=<carpeta>` usa otra carpeta de datos y `TABLERO_DOWNLOAD_DIR=<carpeta>` guarda las descargas sin diálogo.
+Uses el navegador o una versión de escritorio, haz copias con **Exportar** de vez en cuando: borrar los datos del navegador o de la aplicación puede eliminar los tableros.
 
 ## Límites conocidos
 
